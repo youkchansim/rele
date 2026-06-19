@@ -158,6 +158,23 @@ Map the user's request to one of these workflows:
 Keep the requested workflow's scope. Offer follow-up options at the end, but do
 not silently expand a quick workflow into a full pipeline.
 
+## Artifact Saving
+
+When running a command-style workflow that has `Save Deliverables` or
+`Save Results` in the source command, preserve the original artifact behavior.
+Create `docs/decisions/` when needed.
+
+| Workflow | Artifact path |
+| --- | --- |
+| `po-debate` | `docs/decisions/` |
+| `discover` | `docs/decisions/YYYY-MM-DD-discovery-{topic-summary}.md` |
+| `strategy` | `docs/decisions/YYYY-MM-DD-strategy-{topic-summary}.md` |
+| `feature-review` | `docs/decisions/YYYY-MM-DD-review-{feature-name}.md` |
+| `growth-audit` | `docs/decisions/YYYY-MM-DD-growth-audit-{focus-slug}.md` |
+| `product-pipeline` | `docs/decisions/YYYY-MM-DD-pipeline-{feature-name}.md` |
+| `design-recommend` | `docs/decisions/YYYY-MM-DD-design-recommend-{slug}.md` |
+| `design-from-screenshot` | `docs/decisions/YYYY-MM-DD-screenshot-design-{slug}.md` |
+
 ## Quick PO Opinion
 
 Use for fast product judgment.

@@ -21,11 +21,6 @@ PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SKILL_SOURCE="${SCRIPT_DIR}/skills/product-team"
 AGENTS_SOURCE="${SCRIPT_DIR}/AGENTS.product-team.md"
 
-if [[ ! -f "${SKILL_SOURCE}/SKILL.md" ]]; then
-  echo "Missing Codex skill source: ${SKILL_SOURCE}/SKILL.md" >&2
-  exit 1
-fi
-
 MODE="project"
 TARGET_DIR="${1:-$(pwd)}"
 
@@ -38,6 +33,23 @@ case "${TARGET_DIR}" in
     MODE="global"
     ;;
 esac
+
+REQUIRED_SOURCE_PATHS=(
+  "${SKILL_SOURCE}/SKILL.md"
+  "${AGENTS_SOURCE}"
+  "${PLUGIN_ROOT}/agents"
+  "${PLUGIN_ROOT}/commands"
+  "${PLUGIN_ROOT}/rules"
+  "${PLUGIN_ROOT}/skills"
+  "${PLUGIN_ROOT}/.claude-plugin"
+)
+
+for source_path in "${REQUIRED_SOURCE_PATHS[@]}"; do
+  if [[ ! -e "${source_path}" ]]; then
+    echo "Missing required source: ${source_path}" >&2
+    exit 1
+  fi
+done
 
 if [[ "${MODE}" == "global" ]]; then
   SKILL_DEST="${HOME}/.codex/skills/product-team"
