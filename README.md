@@ -71,6 +71,28 @@ git commit -m "Add ios-fastlane-deploy skill"
 | `/design-recommend` | 데이터 기반 iOS SwiftUI 디자인 시스템 추천 |
 | `/design-from-screenshot` | 레퍼런스 스크린샷 분석 → 디자인 토큰 추출 + SwiftUI 코드 생성 |
 
+### Codex 지원
+
+`product-team`은 Claude Code 플러그인으로 동작하지만, Codex에서도 같은 역할과 워크플로우를 사용할 수 있도록 Codex 어댑터를 제공합니다.
+
+```bash
+# 프로젝트에 설치
+./product-team/codex/install.sh /path/to/project
+
+# 전역 Codex 스킬로 설치
+./product-team/codex/install.sh --global
+```
+
+설치 후 Codex 세션을 다시 열고 자연어로 호출합니다.
+
+```text
+product-team ask-po: 온보딩을 더 강하게 보여주는 게 좋을까?
+product-team po-debate: 위젯 기능을 먼저 만들까?
+product-team growth-audit: 최근 7일 활성화와 리텐션을 진단해줘
+```
+
+자세한 내용은 [product-team/codex](./product-team/codex)를 참고하세요.
+
 ### 스킬 (20개)
 
 | 스킬 | 설명 |
