@@ -1,6 +1,6 @@
 ---
 name: app-store-screenshots
-description: Use when building App Store screenshot pages, generating exportable marketing screenshots for iOS apps, or creating programmatic screenshot generators with Next.js. Triggers on app store, screenshots, marketing assets, html-to-image, phone mockup.
+description: Use when building App Store screenshot pages, generating exportable marketing screenshots for iOS apps, capturing app screens automatically for marketing, or creating programmatic screenshot generators with Next.js. Triggers on app store, screenshots, marketing assets, html-to-image, phone mockup, screenshot capture automation, XCUITest screenshots.
 ---
 
 # App Store Screenshots Generator
@@ -19,7 +19,7 @@ Before writing ANY code, ask the user all of these. Do not proceed until you hav
 
 ### Required
 
-1. **App screenshots** — "Where are your app screenshots? (PNG files of actual device captures)"
+1. **App screenshots** — Only ask when you cannot produce them yourself. If the repo is an Xcode project you can build, do NOT ask: capture them automatically (see Step 3.5) and tell the user that's the plan. Otherwise: "Where are your app screenshots? (PNG files of actual device captures)"
 2. **App icon** — "Where is your app icon PNG?"
 3. **Brand colors** — "What are your brand colors? (accent color, text color, background preference)"
 4. **Font** — "What font does your app use? (or what font do you want for the screenshots?)"
@@ -86,9 +86,9 @@ project/
 ├── public/
 │   ├── mockup.png              # iPhone frame (included with skill)
 │   ├── app-icon.png            # User's app icon
-│   ├── screenshots/            # iPhone app screenshots
-│   │   ├── home.png
-│   │   ├── feature-1.png
+│   ├── screenshots/            # iPhone app screenshots (captured in Step 3.5,
+│   │   ├── home.png            # or supplied by the user; per-locale subdirs
+│   │   ├── feature-1.png       # when shipping more than one language)
 │   │   └── ...
 │   └── screenshots-ipad/       # iPad app screenshots (optional)
 │       ├── home.png
@@ -135,6 +135,26 @@ Adapt this framework to the user's requested slide count. Not all slots are requ
 - Each slide sells ONE idea. Never two features on one slide.
 - Vary layouts across slides — never repeat the same template structure.
 - Include 1-2 contrast slides (inverted bg) for visual rhythm.
+
+## Step 3.5: Capture the App Screenshots (Xcode projects)
+
+If you can build the app, do not ask the user for PNGs — drive the simulator
+with XCUITest and produce them. The slide plan from Step 3 tells you exactly
+which screens to visit.
+
+Read the project instead of interrogating the user: scheme and UI test target
+from `xcodebuild -list -json`, navigation from the root `TabView`, tappable
+elements from `accessibilityIdentifier` usages, supported languages from
+`knownRegions`. Then capture every locale in one run.
+
+The payoff is that screenshots stop being a frozen asset — after any UI change
+or copy revision you re-run one script and all locales are current.
+
+**→ Full recipe, helper code, and the traps that break capture silently:
+[references/capture-automation.md](references/capture-automation.md)**
+
+Non-Xcode projects (or when the app can't be built here): ask for PNGs as in
+Step 1 and drop them in `public/screenshots/`.
 
 ## Step 4: Write Copy FIRST
 
@@ -415,3 +435,9 @@ el.style.zIndex = "";
 | Headlines use "and" | Split into two slides or pick one idea |
 | No visual contrast across slides | Mix light and dark backgrounds |
 | Export is blank | Use double-call trick; move element on-screen before capture |
+| Captures show the wrong screen | See the traps list in references/capture-automation.md — capture fails silently |
+
+---
+
+Generator and mockup based on [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots).
+Capture automation (Step 3.5) added from production use on a shipped iOS app.
