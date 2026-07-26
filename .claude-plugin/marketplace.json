@@ -24,6 +24,11 @@
       "name": "x-poster",
       "description": "Scheduler app X marketing automation — commit-based content generation and posting",
       "source": "./x-poster"
+    },
+    {
+      "name": "app-store-screenshots",
+      "description": "App Store 스크린샷 생성기 (Next.js + html-to-image, 광고형 카피·아이폰 목업 포함)",
+      "source": "./app-store-screenshots"
     }
   ]
 }

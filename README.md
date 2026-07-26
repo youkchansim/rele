@@ -28,13 +28,15 @@ git add .claude/skills/ios-fastlane-deploy
 git commit -m "Add ios-fastlane-deploy skill"
 ```
 
-## 플러그인 (마켓플레이스 등록 3개)
+## 플러그인 (마켓플레이스 등록 5개)
 
 | 플러그인 | 설명 |
 |---------|------|
 | [ios-fastlane-deploy](./ios-fastlane-deploy) | iOS 앱 빌드 및 App Store/TestFlight 자동 배포 (Fastlane 기반, 인터랙티브 설정 위자드) |
 | [android-fastlane-deploy](./android-fastlane-deploy) | Android 앱 빌드 및 Google Play 자동 배포 (Fastlane 기반, 스크린샷 자동화) |
 | [product-team](./product-team) | 가상 제품팀 — 6명 에이전트 협업 (PO, 디자이너, 개발자, 분석가, 마케터) |
+| [x-poster](./x-poster) | 커밋 기반 X(트위터) 마케팅 콘텐츠 생성 및 게시 자동화 |
+| [app-store-screenshots](./app-store-screenshots) | App Store 스크린샷 생성기 — Next.js + html-to-image, 광고형 카피 설계와 아이폰 목업 포함 |
 
 ## 독립 스킬 (마켓플레이스 미등록 1개)
 
