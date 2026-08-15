@@ -1,3 +1,5 @@
+
+
 # rele
 
 개인 사이드 프로젝트를 위한 Skills 마켓플레이스
@@ -18,6 +20,7 @@
 
 개인 스킬로 설치 (모든 프로젝트에서 사용):
 ```bash
+# ~/rele/ios-fastlane-deploy 를 실제 스킬 폴더 경로로 변경
 cp -r ~/rele/ios-fastlane-deploy ~/.claude/skills/
 ```
 
